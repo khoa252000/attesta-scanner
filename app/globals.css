@@ -132,6 +132,9 @@ a { color: inherit; }
 .btn-primary:hover { background: var(--btn-bg-hover); }
 .btn-primary:active { transform: translateY(1px); }
 .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
+.btn-secondary { background: var(--surface); color: var(--ink); border-color: var(--line-strong); margin-top: 4px; }
+.btn-secondary:hover { background: var(--surface-2); }
+.btn-secondary:active { transform: translateY(1px); }
 .btn-block { width: 100%; }
 
 .spinner {

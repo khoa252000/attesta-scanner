@@ -8,7 +8,6 @@ import {
   Timer,
   MagnifyingGlass,
   CheckCircle,
-  Lock,
   ArrowRight,
 } from "@phosphor-icons/react";
 
@@ -31,13 +30,15 @@ interface ScanResult {
 }
 
 const DEADLINE = Date.UTC(2026, 8, 27); // 27 Sep 2026
-const UNBLURRED = 2; // sample findings shown before the email gate
+const INITIAL_VISIBLE = 5; // findings shown before "Load more"
+const LOAD_STEP = 5; // findings revealed per "Load more" click
 
 export default function Page() {
   const [url, setUrl] = useState("");
   const [scanning, setScanning] = useState(false);
   const [result, setResult] = useState<ScanResult | null>(null);
   const [scanError, setScanError] = useState("");
+  const [visibleCount, setVisibleCount] = useState(INITIAL_VISIBLE);
 
   const [email, setEmail] = useState("");
   const [consent, setConsent] = useState(false);
@@ -58,6 +59,7 @@ export default function Page() {
     setScanError("");
     setResult(null);
     setSubmitted(false);
+    setVisibleCount(INITIAL_VISIBLE);
     try {
       const res = await fetch("/api/scan", {
         method: "POST",
@@ -233,22 +235,27 @@ export default function Page() {
                 )}
               </div>
 
-              {result.samples.slice(0, UNBLURRED).map((f, i) => (
+              {result.samples.slice(0, visibleCount).map((f, i) => (
                 <Finding key={i} f={f} />
               ))}
 
-              {!submitted && result.samples.length > UNBLURRED && (
-                <div className="finding low" style={{ display: "flex", alignItems: "center", gap: 10 }}>
-                  <Lock size={18} weight="fill" />
-                  <span>
-                    <strong>+ {result.samples.length - UNBLURRED} more claim
-                    {result.samples.length - UNBLURRED === 1 ? "" : "s"}</strong> found across your
-                    pages. Unlock them below — with a step-by-step fix for each in your emailed
-                    report.
-                  </span>
-                </div>
+              {visibleCount < result.samples.length && (
+                <button
+                  className="btn btn-secondary btn-block"
+                  type="button"
+                  onClick={() => setVisibleCount((v) => v + LOAD_STEP)}
+                >
+                  Load more — showing {visibleCount} of {result.samples.length}
+                </button>
               )}
-              {submitted && result.samples.slice(UNBLURRED).map((f, i) => <Finding key={i} f={f} />)}
+
+              {visibleCount >= result.samples.length &&
+                result.totalFindings > result.samples.length && (
+                  <p className="finding-meta" style={{ margin: "6px 2px 0" }}>
+                    + {result.totalFindings - result.samples.length} more found across your pages —
+                    the full list and a step-by-step fix for each come in your emailed report.
+                  </p>
+                )}
 
               <EmailCapture
                 clean={false}
