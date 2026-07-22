@@ -17,7 +17,8 @@ function maskEmail(email: string): string {
 
 interface LeadBody {
   email?: string;
-  url?: string;
+  url?: string; // EXACT text the merchant typed in the input box
+  store?: string; // normalized hostname actually scanned
   totalFindings?: number;
   terms?: string; // distinct flagged terms, comma-joined
   categories?: string; // "category (count); ..." breakdown
@@ -45,7 +46,8 @@ export async function POST(request: Request) {
 
   const lead = {
     email,
-    url: (body.url ?? "").slice(0, 300),
+    url: (body.url ?? "").slice(0, 800), // exact input — allow room for long URLs w/ query params
+    store: (body.store ?? "").slice(0, 200),
     totalFindings: Number.isFinite(body.totalFindings) ? body.totalFindings : null,
     terms: (body.terms ?? "").slice(0, 1000),
     categories: (body.categories ?? "").slice(0, 500),
@@ -56,6 +58,7 @@ export async function POST(request: Request) {
   const logSafe = {
     email: maskEmail(lead.email),
     url: lead.url,
+    store: lead.store,
     totalFindings: lead.totalFindings,
     terms: lead.terms,
     categories: lead.categories,

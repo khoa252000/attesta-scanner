@@ -97,7 +97,8 @@ export default function Page() {
         headers: { "content-type": "application/json" },
         body: JSON.stringify({
           email,
-          url: result?.store ?? url,
+          url: url.trim(), // the EXACT text the merchant typed in the input box
+          store: result?.store ?? "", // normalized hostname actually scanned
           totalFindings: result?.totalFindings ?? null,
           // Which claims were flagged (distinct terms) + category breakdown — richer than a bare count.
           terms: result
