@@ -143,56 +143,83 @@ export default function Page() {
       <main>
         {/* ---------- hero + scan ---------- */}
         <section className="hero">
-          <div className="wrap">
-            <span className="eyebrow">
-              <Timer size={15} weight="bold" />
-              Directive (EU) 2024/825 · applies 27 Sep 2026
-            </span>
-            <h1>
-              Is your <span className="accent">&ldquo;eco-friendly&rdquo;</span> claim about to
-              become illegal?
-            </h1>
-            <p className="sub">
-              A new EU law (Directive (EU) 2024/825, &ldquo;Empowering Consumers for the Green
-              Transition&rdquo;) restricts vague terms like &ldquo;eco-friendly&rdquo;,
-              &ldquo;green&rdquo; and &ldquo;carbon-neutral&rdquo; unless you can prove them —
-              national penalties can reach up to <strong>4% of annual turnover</strong> under EU
-              rules. Paste your store URL to check your public pages in under a minute.
-            </p>
+          <div className="wrap hero-grid">
+            <div className="hero-copy">
+              <span className="eyebrow">
+                <Timer size={15} weight="bold" />
+                Directive (EU) 2024/825 · applies 27 Sep 2026
+              </span>
+              <h1>
+                Is your <span className="accent">&ldquo;eco-friendly&rdquo;</span> claim about to
+                become illegal?
+              </h1>
+              <p className="sub">
+                A new EU law restricts vague terms like &ldquo;eco-friendly&rdquo;,
+                &ldquo;green&rdquo; and &ldquo;carbon-neutral&rdquo; unless you can prove them — with
+                national penalties up to <strong>4% of annual turnover</strong>. Paste your store URL
+                to check your public pages in under a minute.
+              </p>
 
-            <form className="scan-form" onSubmit={handleScan}>
-              <input
-                type="text"
-                inputMode="url"
-                autoComplete="url"
-                placeholder="yourstore.myshopify.com or yourdomain.com"
-                value={url}
-                onChange={(e) => setUrl(e.target.value)}
-                aria-label="Your store URL"
-                disabled={scanning}
-              />
-              <button className="btn btn-primary" type="submit" disabled={scanning}>
-                {scanning ? (
-                  <>
-                    <span className="spinner" /> Scanning…
-                  </>
-                ) : (
-                  <>
-                    <MagnifyingGlass size={18} weight="bold" /> Scan my store — free
-                  </>
-                )}
-              </button>
-            </form>
-            <p className="form-note">
-              <ShieldCheck size={16} weight="fill" />
-              No install. No login. No credit card. We only read your public pages.
-            </p>
-            <p className="form-note-legal">
-              Results are an automated first-pass check, not legal advice — see full disclaimer
-              below.
-            </p>
+              <form className="scan-form" onSubmit={handleScan}>
+                <input
+                  type="text"
+                  inputMode="url"
+                  autoComplete="url"
+                  placeholder="yourstore.myshopify.com"
+                  value={url}
+                  onChange={(e) => setUrl(e.target.value)}
+                  aria-label="Your store URL"
+                  disabled={scanning}
+                />
+                <button className="btn btn-primary" type="submit" disabled={scanning}>
+                  {scanning ? (
+                    <>
+                      <span className="spinner" /> Scanning…
+                    </>
+                  ) : (
+                    <>
+                      <MagnifyingGlass size={18} weight="bold" /> Scan my store — free
+                    </>
+                  )}
+                </button>
+              </form>
+              <p className="form-note">
+                <ShieldCheck size={16} weight="fill" />
+                No install. No login. No credit card. We only read your public pages.
+              </p>
+              <p className="form-note-legal">
+                Results are an automated first-pass check, not legal advice — see full disclaimer
+                below.
+              </p>
 
-            {scanError && <div className="inline-error">{scanError}</div>}
+              {scanError && <div className="inline-error">{scanError}</div>}
+            </div>
+
+            {/* Static example so visitors see the value before they scan. */}
+            <aside className="hero-demo" aria-hidden="true">
+              <div className="demo-card">
+                <span className="demo-label">Example result</span>
+                <div className="finding high">
+                  <div className="finding-top">
+                    <span className="finding-term">&ldquo;eco-friendly&rdquo;</span>
+                    <span className="sev-pill high">high-risk</span>
+                  </div>
+                  <p className="finding-snippet">
+                    Our <mark>eco-friendly</mark> packaging is better for the planet.
+                  </p>
+                  <p className="finding-meta">
+                    <span className="cite">Directive (EU) 2024/825, Art. 2</span> · Vague
+                    environmental claim with no proof — restricted unless substantiated.
+                  </p>
+                </div>
+                <div className="demo-fix">
+                  <span className="fix-label">
+                    <CheckCircle size={15} weight="fill" /> Suggested rewrite
+                  </span>
+                  Packaging made from 80% recycled cardboard, certified by [scheme].
+                </div>
+              </div>
+            </aside>
           </div>
         </section>
 
@@ -276,8 +303,8 @@ export default function Page() {
               <div className="result-head">
                 <span className="result-count clean">0</span>
                 <span className="result-sub">
-                  flagged on <strong>{result.store}</strong> today — but new claims (and new rules)
-                  can slip through as you grow.
+                  flagged on <strong>{result.store}</strong> today — get alerted if a future edit
+                  reintroduces risk before the 27 Sep 2026 deadline.
                 </span>
               </div>
               <p className="disclaimer" style={{ marginTop: 0, marginBottom: 20 }}>
@@ -357,16 +384,16 @@ export default function Page() {
                 <p className="num">02</p>
                 <h4>Plain-English fixes</h4>
                 <p>
-                  The full report suggests a clearer, defensible rewrite for each flagged claim — no
-                  legal jargon.
+                  For each flagged claim, the full report suggests a clearer, defensible rewrite you
+                  can paste straight in — no legal jargon, no guesswork about what&rsquo;s allowed.
                 </p>
               </div>
               <div className="point">
                 <p className="num">03</p>
                 <h4>Before the deadline</h4>
                 <p>
-                  Enforcement lands 27 Sep 2026. Find out now, not after a complaint or a competitor
-                  reports you.
+                  Enforcement lands 27 Sep 2026. Find and fix risky wording now — on your own terms,
+                  not after a customer complaint or a competitor reports you to a regulator.
                 </p>
               </div>
             </div>

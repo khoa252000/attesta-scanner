@@ -22,6 +22,11 @@
    contact dangkhoa2520ss@gmail.com; processors Google + Vercel; SCCs; 24-mo retention; VN-based
    operator note for supervisory authority. No PLACEHOLDER left, typecheck clean.
    ⏳ Still need to **redeploy**: `npx vercel --prod`. (Pending human lawyer review before heavy traffic.)
+2b. ✅ **DONE (2026-07-23):** scan-event logging added — `lib/sink.ts` (`sendToSink`) now writes a
+   `type:"scan"` row (blank email) to the Sheet on every scan, plus the existing `type:"lead"` row on
+   email submit. Apps Script updated to "Cách B" (tab `Leads`, cols Timestamp/Type/Email/Store URL/
+   Store/Findings/Terms/Categories). Verified working. Funnel = scan rows vs lead rows.
+
 3. **Enable Vercel Analytics** (Vercel dashboard → Analytics → Enable, free) to count views/scans.
 4. **Do one real end-to-end test:** on the live URL, scan a real eco store → submit email → confirm a
    row lands in the Sheet with the real email + full URL + Terms + Categories.
