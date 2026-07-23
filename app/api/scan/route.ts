@@ -7,6 +7,7 @@ import {
   fetchHtml,
   normalizeStoreUrl,
 } from "@/lib/scrape";
+import { sendToSink } from "@/lib/sink";
 
 export const runtime = "nodejs";
 export const maxDuration = 30;
@@ -147,6 +148,22 @@ export async function POST(request: Request) {
       }
     }
   }
+
+  // Record the scan itself as a funnel signal (blank email — an email row is only
+  // written later, if the merchant submits one via /api/lead). Awaited so it runs
+  // inside the function lifetime, but never throws: a down sink must not fail a scan.
+  await sendToSink({
+    type: "scan",
+    email: "",
+    url: (body.url ?? "").slice(0, 800),
+    store: store.hostname,
+    totalFindings: total,
+    terms: Array.from(new Set(samples.map((s) => s.matchedText.toLowerCase()))).join(", "),
+    categories: Object.entries(byCategory)
+      .map(([k, v]) => `${k} (${v})`)
+      .join("; "),
+    at: new Date().toISOString(),
+  });
 
   return NextResponse.json({
     store: store.hostname,

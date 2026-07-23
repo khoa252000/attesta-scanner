@@ -33,10 +33,8 @@ export default function PrivacyPage() {
 
         <div className="wrap" style={{ maxWidth: 760, paddingBottom: 56 }}>
           <p className="disclaimer" style={{ marginBottom: 28 }}>
-            <strong>This is a template pending legal review.</strong> It describes our current,
-            good-faith intentions for this landing page. Sections marked{" "}
-            <code>[PLACEHOLDER: …]</code> must be completed by the operator (and reviewed by a
-            lawyer) before this page is relied upon.
+            <strong>This describes our current, good-faith practices for this free landing page</strong>{" "}
+            and is pending review by a qualified lawyer. It is not legal advice.
           </p>
 
           <p>
@@ -49,12 +47,13 @@ export default function PrivacyPage() {
 
           <h2 style={{ marginTop: 36 }}>1. Who we are (data controller)</h2>
           <p>
-            <strong>Controller:</strong> [PLACEHOLDER: legal entity / trading name]
+            <strong>Controller:</strong> Auren (Attesta), an independent developer operating
+            outside the EU/EEA.
             <br />
-            <strong>Address:</strong> [PLACEHOLDER: registered postal address]
+            <strong>Address:</strong> Ho Chi Minh City, Vietnam
             <br />
             <strong>Contact for privacy matters:</strong>{" "}
-            [PLACEHOLDER: privacy contact email, e.g. privacy@attesta.example]
+            <a href="mailto:dangkhoa2520ss@gmail.com">dangkhoa2520ss@gmail.com</a>
           </p>
 
           <h2 style={{ marginTop: 36 }}>2. What we collect</h2>
@@ -101,24 +100,24 @@ export default function PrivacyPage() {
           </p>
           <ul>
             <li>
-              <strong>Email/lead sink</strong> — the service that receives and stores submitted
-              leads (e.g. Formspree, or a Google Apps Script / Google Sheets endpoint).{" "}
-              [PLACEHOLDER: name the actual provider in use]
+              <strong>Email/lead sink</strong> — Google (a Google Apps Script web app that writes
+              submitted leads into a private Google Sheet). Governed by Google&rsquo;s data
+              processing terms.
             </li>
             <li>
               <strong>Hosting &amp; analytics</strong> — Vercel (hosting and Vercel Web Analytics).
             </li>
           </ul>
           <p>
-            Where a processor transfers data outside the EU/EEA, such transfers are covered by
-            appropriate safeguards (e.g. Standard Contractual Clauses).{" "}
-            [PLACEHOLDER: confirm transfer mechanism once providers are finalised]
+            Our processors (Google and Vercel) are US-based and process data outside the EU/EEA.
+            Such transfers are covered by those providers&rsquo; Standard Contractual Clauses and
+            data processing agreements. The operator is based in Vietnam.
           </p>
 
           <h2 style={{ marginTop: 36 }}>6. How long we keep it (retention)</h2>
           <p>
             We keep your email only as long as needed for the purposes above or until you ask us to
-            erase it or unsubscribe. Retention period: [PLACEHOLDER: e.g. 24 months, then deleted].
+            erase it or unsubscribe. Retention period: 24 months, after which it is deleted.
           </p>
 
           <h2 style={{ marginTop: 36 }}>7. Your rights</h2>
@@ -132,20 +131,21 @@ export default function PrivacyPage() {
           </ul>
           <p>
             To exercise any of these, email{" "}
-            [PLACEHOLDER: privacy contact email]. Every marketing email also includes a one-click
-            unsubscribe link.
+            <a href="mailto:dangkhoa2520ss@gmail.com">dangkhoa2520ss@gmail.com</a>. Every marketing
+            email also includes a one-click unsubscribe link.
           </p>
 
           <h2 style={{ marginTop: 36 }}>8. Complaints</h2>
           <p>
             You have the right to lodge a complaint with an EU supervisory authority (data
-            protection authority), in particular in the EU country where you live or work.{" "}
-            [PLACEHOLDER: name our lead supervisory authority, if applicable]
+            protection authority), in particular in the EU country where you live or work. As the
+            operator is based outside the EU, there is no single lead EU supervisory authority; you
+            may contact the authority in your own country.
           </p>
 
           <p className="disclaimer" style={{ marginTop: 36 }}>
             This policy is a template provided for transparency and is <strong>pending legal
-            review</strong>. It is not legal advice. Last updated: [PLACEHOLDER: date].
+            review</strong>. It is not legal advice. Last updated: 23 July 2026.
           </p>
         </div>
       </main>
